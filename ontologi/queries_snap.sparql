@@ -1,15 +1,3 @@
-# =====================================================================
-# Query Snap SPARQL CQ1-CQ9 -- Ontologi Motif Batik
-# Cara pakai di Protege:
-#   1. Reasoner > HermiT > Start reasoner  (WAJIB: Snap SPARQL menjawab
-#      dari hasil reasoner, jadi transitive/subclass/symmetric otomatis)
-#   2. Window > Views > Query views > Snap SPARQL Query
-#   3. Klik di kotak query, Ctrl+A, Delete, lalu tempel SATU query
-#      (beserta baris PREFIX-nya) dan klik Execute.
-# Snap SPARQL tidak mendukung property path (+, *), jadi tidak dipakai.
-# Negasi ditulis dengan MINUS.
-# =====================================================================
-
 ### CQ1 - Turunan langsung/tidak langsung dari parang_rusak (transitivity dari reasoner)
 PREFIX : <http://example.org/batik#>
 SELECT DISTINCT ?motif
