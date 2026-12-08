@@ -1,0 +1,13 @@
+# arsip hasil kompres
+*.zip
+
+# editor / OS
+.vscode/
+*.swp
+*~
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Protégé (catalog otomatis)
+catalog-v001.xml
