@@ -1,0 +1,32 @@
+digraph turunan {
+  rankdir=BT; fontname="Helvetica"; nodesep=0.15; ranksep=0.5; dpi=150;
+  node [fontname="Helvetica", fontsize=11, style="rounded,filled", shape=box];
+  edge [fontname="Helvetica", fontsize=9, color="#555555"];
+  label="turunan_dari: panah dari turunan ke induk. Garis putus = [KURASI], perlu verifikasi"; labelloc=t; fontsize=11;
+  kawung_bribil [fillcolor="#f3dfc1"];
+  kawung_picis [fillcolor="#f3dfc1"];
+  kawung_sen [fillcolor="#f3dfc1"];
+  mega_mendung_klasik [fillcolor="#cfe3f7"];
+  parang_barong [fillcolor="#f3dfc1"];
+  parang_curigo [fillcolor="#f3dfc1"];
+  parang_gendreh [fillcolor="#f3dfc1"];
+  parang_klitik [fillcolor="#f3dfc1"];
+  parang_kusumo [fillcolor="#f3dfc1"];
+  parang_rusak [fillcolor="#f3dfc1"];
+  sidoasih [fillcolor="#f3dfc1"];
+  sidoluhur [fillcolor="#f3dfc1"];
+  sidomukti [fillcolor="#f3dfc1"];
+  sidomulyo [fillcolor="#f3dfc1"];
+  wadasan [fillcolor="#cfe3f7"];
+  parang_barong -> parang_rusak;
+  parang_gendreh -> parang_rusak;
+  parang_klitik -> parang_rusak;
+  parang_kusumo -> parang_rusak;
+  parang_curigo -> parang_klitik [style=dashed];
+  kawung_bribil -> kawung_picis;
+  kawung_sen -> kawung_bribil [style=dashed];
+  sidomukti -> sidoluhur;
+  sidoasih -> sidoluhur;
+  sidomulyo -> sidomukti [style=dashed];
+  wadasan -> mega_mendung_klasik [style=dashed];
+}

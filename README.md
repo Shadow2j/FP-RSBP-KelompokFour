@@ -8,6 +8,8 @@ Domain: motif batik Nusantara dan aturan pemakaiannya (hierarki motif, daerah as
 
 Sumber kebenaran: [`prolog/batik_kb.pl`](prolog/batik_kb.pl). Ringkasan di bawah mengikuti isi file itu; kode sumber ([D02], [PD27], [MDH], [MBY], [KURASI]) dijelaskan di header file.
 
+Diagram dibuat otomatis dari KB oleh [`prolog/graf_kb.pl`](prolog/graf_kb.pl) (perintah ada di header file itu, butuh Graphviz).
+
 ### Hierarki class
 
 ```
@@ -30,6 +32,8 @@ acara
 │       └── pernikahan_keraton
 └── acara_harian
 ```
+
+![Hierarki class dan 37 motif](docs/graf_hierarki.png)
 
 ### Individual non-motif
 
@@ -98,6 +102,8 @@ sidoluhur    ── sidoasih
              └─ sidomukti ── sidomulyo*
 mega_mendung_klasik ── wadasan*
 ```
+![Turunan motif](docs/graf_turunan.png)
+
 `*` = [KURASI], dugaan tim dari kemiripan bentuk, perlu verifikasi.
 
 ### Aturan pemakaian
@@ -118,6 +124,8 @@ mega_mendung_klasik ── wadasan*
 | panggih_keraton | truntum, sidomukti, parang_kusumo, alas_alasan |
 | kegiatan_harian | mega_mendung_klasik, buketan, jlamprang, gajah_oling, pring_sedapur |
 
+![Aturan pemakaian: cocok_untuk dan dilarang_untuk](docs/graf_pemakaian.png)
+
 ### Rule
 
 | Rule | Arti | Dipakai |
@@ -136,7 +144,8 @@ Rule rekursif membawa daftar simpul dikunjungi, jadi tetap berhenti walau data m
 .
 ├── README.md
 ├── docs/
-│   └── proposal_kelompok4.pdf
+│   ├── proposal_kelompok4.pdf
+│   └── graf_*.png / .dot         diagram knowledge (dari graf_kb.pl)
 └── prolog/                      model rule-based (SWI-Prolog)
     ├── README.md                cara demo + isi knowledge
     ├── CQ1_4_penjelasan.md      bahan laporan CQ1–CQ4
@@ -146,6 +155,7 @@ Rule rekursif membawa daftar simpul dikunjungi, jadi tetap berhenti walau data m
     ├── cq1.pl … cq4.pl          query + demo per CQ
     ├── semua_cq.pl
     ├── uji_kb.pl
+    ├── graf_kb.pl               ekspor KB ke diagram Graphviz
     └── uji_monotonisitas.pl
 ```
 
