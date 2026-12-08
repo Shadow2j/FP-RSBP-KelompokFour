@@ -1,0 +1,131 @@
+# =====================================================================
+# Query Snap SPARQL CQ1-CQ9 -- Ontologi Motif Batik
+# Cara pakai di Protege:
+#   1. Reasoner > HermiT > Start reasoner  (WAJIB: Snap SPARQL menjawab
+#      dari hasil reasoner, jadi transitive/subclass/symmetric otomatis)
+#   2. Window > Views > Query views > Snap SPARQL Query
+#   3. Klik di kotak query, Ctrl+A, Delete, lalu tempel SATU query
+#      (beserta baris PREFIX-nya) dan klik Execute.
+# Snap SPARQL tidak mendukung property path (+, *), jadi tidak dipakai.
+# Negasi ditulis dengan MINUS.
+# =====================================================================
+
+### CQ1 - Turunan langsung/tidak langsung dari parang_rusak (transitivity dari reasoner)
+PREFIX : <http://example.org/batik#>
+SELECT DISTINCT ?motif
+WHERE { ?motif :turunanDari :parang_rusak . }
+ORDER BY ?motif
+
+### CQ2 - Motif geometris asal Yogyakarta + teknik, urut periode (FILTER + ORDER BY)
+PREFIX : <http://example.org/batik#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?periode ?motif ?teknik
+WHERE {
+  ?motif rdf:type :MotifGeometris .
+  ?motif :berasalDari ?daerah .
+  ?motif :periode ?periode .
+  ?motif :menggunakanTeknik ?teknik .
+  FILTER (?daerah = :yogyakarta)
+}
+ORDER BY ?periode ?motif
+
+### CQ3 - Motif yang boleh dipakai rakyat (negasi dengan MINUS)
+PREFIX : <http://example.org/batik#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?motif
+WHERE {
+  ?motif rdf:type :Motif .
+  MINUS { ?motif rdf:type :MotifLarangan . }
+}
+ORDER BY ?motif
+
+### CQ4 - Motif sakral (defined class diklasifikasi reasoner)
+PREFIX : <http://example.org/batik#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?motif
+WHERE { ?motif rdf:type :MotifSakral . }
+ORDER BY ?motif
+
+### CQ5a - Motif boleh dipakai RAKYAT di pernikahan (exception)
+PREFIX : <http://example.org/batik#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?motif
+WHERE {
+  ?motif :cocokUntuk ?acara .
+  ?acara rdf:type :Pernikahan .
+  MINUS { ?motif :dilarangUntuk :rakyat . }
+  MINUS { ?motif :dilarangPada ?p . ?p rdf:type :PernikahanRakyat . }
+}
+ORDER BY ?motif
+
+### CQ5b - Motif boleh dipakai RAJA di pernikahan (larangan rakyat tidak berlaku)
+PREFIX : <http://example.org/batik#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?motif
+WHERE {
+  ?motif :cocokUntuk ?acara .
+  ?acara rdf:type :Pernikahan .
+  MINUS { ?motif :dilarangUntuk :raja . }
+  MINUS { ?motif :dilarangPada ?p . ?p rdf:type :PernikahanKeraton . }
+}
+ORDER BY ?motif
+
+### CQ6 - Motif yang mirip kawung_picis (symmetric dari reasoner, satu arah cukup)
+PREFIX : <http://example.org/batik#>
+SELECT DISTINCT ?motif
+WHERE { ?motif :miripDengan :kawung_picis . }
+ORDER BY ?motif
+
+### CQ6-UNION - versi dua arah eksplisit (untuk syarat UNION; hasil sama dengan CQ6)
+PREFIX : <http://example.org/batik#>
+SELECT DISTINCT ?motif
+WHERE {
+  { ?motif :miripDengan :kawung_picis . }
+  UNION
+  { :kawung_picis :miripDengan ?motif . }
+}
+ORDER BY ?motif
+
+### CQ7 - Pemakaian motif larangan oleh rakyat
+# Buka batik_cq7_pelanggaran.ttl. Reasoner akan melapor INCONSISTENT dan
+# Snap SPARQL tidak bisa berjalan: itulah jawaban OWL untuk CQ7.
+# Query di bawah dijalankan pada batik.owl (konsisten, tanpa data
+# pemakaian) dan mengembalikan 0 baris; versi yang menemukan pelanggaran
+# ada di queries.sparql (tab SPARQL Query biasa, tanpa reasoner).
+PREFIX : <http://example.org/batik#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?pemakaian ?orang ?motif
+WHERE {
+  ?pemakaian rdf:type :Pemakaian .
+  ?pemakaian :pemakai ?orang .
+  ?pemakaian :motifDipakai ?motif .
+  ?orang :berstatus :rakyat .
+  ?motif rdf:type :MotifLarangan .
+}
+
+### CQ8 - Motif yang filosofinya belum tercatat (OPTIONAL + !BOUND)
+PREFIX : <http://example.org/batik#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?motif
+WHERE {
+  ?motif rdf:type :Motif .
+  OPTIONAL { ?motif :filosofi ?f . }
+  FILTER (!BOUND(?f))
+}
+ORDER BY ?motif
+
+### CQ9 - Motif yang diklaim lebih dari satu daerah
+# Buka batik_cq9_una.ttl (blok AllDifferent tetap dikomentari), start reasoner.
+# Hasil yang diharapkan: BUKAN hanya parang_rusak, tapi SEMUA motif asal
+# yogyakarta dan surakarta (27 motif). Karena berasalDari functional dan OWL
+# tidak memakai Unique Name Assumption, reasoner menyimpulkan
+# yogyakarta = surakarta, sehingga setiap motif Yogyakarta juga "berasal dari"
+# Surakarta, dan sebaliknya. Satu klaim ganda merembet ke seluruh data.
+# Prolog (dan tab SPARQL Query biasa) hanya menemukan parang_rusak.
+PREFIX : <http://example.org/batik#>
+SELECT DISTINCT ?motif ?daerah1 ?daerah2
+WHERE {
+  ?motif :berasalDari ?daerah1 .
+  ?motif :berasalDari ?daerah2 .
+  FILTER (STR(?daerah1) < STR(?daerah2))
+}
