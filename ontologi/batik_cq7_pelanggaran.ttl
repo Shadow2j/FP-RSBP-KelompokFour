@@ -1,0 +1,64 @@
+# batik_cq7_pelanggaran.ttl -- data pemakaian untuk CQ7 (PJ: Indra)
+# Padanan prolog/batik_cq7_pelanggaran.pl (individual dan nama identik).
+#
+# Cara pakai di Protégé: buka file ini (batik.owl harus ada di folder yang sama;
+# owl:imports <http://example.org/batik> diselesaikan Protégé dari folder ini).
+# Start reasoner (HermiT / Pellet):
+#   -> ontologi INCONSISTENT. Itulah jawaban OWL untuk CQ7: ada pemakaian yang
+#      melanggar aksioma
+#        Pemakaian ⊓ ∃pemakai.(berstatus value rakyat) ⊓ ∃motifDipakai.MotifLarangan ⊑ ⊥
+#      Klik "Explain" untuk melihat justifikasinya (pemakaian_1, _6, atau _7).
+#
+# Varian konsisten: beri tanda # pada blok pemakaian_1, _6, dan _7, lalu start
+# reasoner lagi. Ontologi menjadi konsisten walaupun pemakaian_4 (bangsawan memakai
+# parang_barong) tetap ada: aksioma di batik.owl hanya ditulis untuk rakyat,
+# sedangkan rule pelanggaran/4 di Prolog berlaku untuk status apa pun.
+# pemakaian_5 (status pemakai tidak tercatat) juga tidak membuat inconsistent (OWA).
+#
+# Nama orang adalah tokoh rekaan, bukan data nyata.
+
+@prefix :     <http://example.org/batik#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://example.org/batik/cq7> a owl:Ontology ;
+    owl:imports <http://example.org/batik> ;
+    rdfs:label "Batik CQ7: data pemakaian (deteksi pelanggaran)"@id .
+
+# --- Orang dan status sosialnya ---
+:pak_budi    a owl:NamedIndividual , :Orang ; :berstatus :rakyat .
+:bu_sri      a owl:NamedIndividual , :Orang ; :berstatus :rakyat .
+:mas_joko    a owl:NamedIndividual , :Orang ; :berstatus :rakyat .
+:sang_raja   a owl:NamedIndividual , :Orang ; :berstatus :raja .
+:raden_arya  a owl:NamedIndividual , :Orang ; :berstatus :bangsawan .
+:tamu_anonim a owl:NamedIndividual , :Orang .          # status sosial tidak tercatat
+
+# --- Pemakaian ---
+# PELANGGARAN: rakyat memakai parang_rusak (MotifLarangan)
+:pemakaian_1 a owl:NamedIndividual , :Pemakaian ;
+    :pemakai :pak_budi ; :motifDipakai :parang_rusak ; :padaAcara :panggih_rakyat .
+
+# boleh: truntum tidak dilarang untuk rakyat
+:pemakaian_2 a owl:NamedIndividual , :Pemakaian ;
+    :pemakai :bu_sri ; :motifDipakai :truntum ; :padaAcara :panggih_rakyat .
+
+# boleh: raja memakai parang_barong
+:pemakaian_3 a owl:NamedIndividual , :Pemakaian ;
+    :pemakai :sang_raja ; :motifDipakai :parang_barong ; :padaAcara :jumenengan .
+
+# Prolog: pelanggaran (parang_barong dilarangUntuk bangsawan). OWL: tidak terdeteksi
+:pemakaian_4 a owl:NamedIndividual , :Pemakaian ;
+    :pemakai :raden_arya ; :motifDipakai :parang_barong ; :padaAcara :jumenengan .
+
+# status pemakai tidak tercatat: bukan pelanggaran di Prolog (CWA), tidak inconsistent di OWL (OWA)
+:pemakaian_5 a owl:NamedIndividual , :Pemakaian ;
+    :pemakai :tamu_anonim ; :motifDipakai :kawung_picis ; :padaAcara :labuhan .
+
+# PELANGGARAN: rakyat memakai kawung_sen (MotifLarangan)
+:pemakaian_6 a owl:NamedIndividual , :Pemakaian ;
+    :pemakai :bu_sri ; :motifDipakai :kawung_sen ; :padaAcara :kegiatan_harian .
+
+# PELANGGARAN: rakyat memakai parang_klitik (MotifLarangan)
+:pemakaian_7 a owl:NamedIndividual , :Pemakaian ;
+    :pemakai :mas_joko ; :motifDipakai :parang_klitik ; :padaAcara :panggih_rakyat .

@@ -135,6 +135,23 @@ mega_mendung_klasik ── wadasan*
 | `turunan(T, I)` | T turunan langsung/tidak langsung dari I | CQ1 |
 | `boleh_rakyat(M)` | motif tidak tercatat dilarang bagi rakyat (CWA, `\+`) | CQ3 |
 | `sakral(M)` | motif cocok untuk acara yang `is_a` upacara_sakral (padanan defined class `MotifSakral`) | CQ4 |
+| `motif_larangan(M)` | motif dilarang untuk rakyat (padanan defined class `MotifLarangan`) | CQ7 |
+| `pelanggaran(P, O, M, S)` | pemakaian P: orang O berstatus S memakai motif M yang dilarang untuk S | CQ7 |
+| `status_belum_diketahui(P, O, M)` | pemakaian motif larangan oleh orang tanpa status tercatat (`\+`) | CQ7 |
+| `filosofi_belum_tercatat(M)` | motif tanpa fakta `filosofi/2` (`\+`) | CQ8 |
+| `klaim_daerah_ganda(M, Ds)` | motif dengan lebih dari satu `berasal_dari` | CQ9 |
+| `daerah_sama/2`, `asal_menurut_owl/2` | simulasi inferensi `owl:sameAs` dari `berasalDari` functional (pembanding) | CQ9 |
+
+### Data terpisah (CQ7, CQ9)
+
+Di OWL, data pemakaian (CQ7) membuat ontologi inconsistent dan klaim daerah ganda (CQ9) membuat reasoner menyamakan dua daerah, sehingga keduanya disimpan di file terpisah. Prolog memakai pemisahan yang sama agar kedua model memuat data identik.
+
+| Prolog | Ontologi | Isi |
+|---|---|---|
+| `prolog/batik_cq7_pelanggaran.pl` | `ontologi/batik_cq7_pelanggaran.ttl` | 6 orang (rekaan), 7 pemakaian: 3 pelanggaran rakyat, 1 pelanggaran bangsawan, 1 status tidak tercatat |
+| `prolog/batik_cq9_una.pl` | `ontologi/batik_cq9_una.ttl` | `parang_rusak` juga berasal dari `surakarta`; blok `AllDifferent` (dikomentari) |
+
+File `.ttl` mengimpor `batik.owl` lewat `owl:imports <http://example.org/batik>`, jadi harus dibuka dari folder `ontologi/`.
 
 Rule rekursif membawa daftar simpul dikunjungi, jadi tetap berhenti walau data mengandung siklus.
 
@@ -146,13 +163,21 @@ Rule rekursif membawa daftar simpul dikunjungi, jadi tetap berhenti walau data m
 ├── docs/
 │   ├── proposal_kelompok4.pdf
 │   └── graf_*.png / .dot         diagram knowledge (dari graf_kb.pl)
+├── ontologi/                    model ontologi (Protégé + SPARQL)
+│   ├── batik.owl
+│   ├── batik_cq7_pelanggaran.ttl   data CQ7 (mengimpor batik.owl)
+│   ├── batik_cq9_una.ttl           data CQ9 (mengimpor batik.owl)
+│   ├── queries_snap.sparql         CQ1–CQ9, Snap SPARQL (dengan reasoner)
+│   └── queries_tanpa_reasoner.sparql  CQ7, CQ9, tab SPARQL Query biasa
 └── prolog/                      model rule-based (SWI-Prolog)
     ├── README.md                cara demo + isi knowledge
     ├── CQ1_4_penjelasan.md      bahan laporan CQ1–CQ4
     ├── batik_kb.pl              knowledge base (fakta + rule)
     ├── batik_kb_tidak_lengkap.pl
     ├── batik_aturan_dihapus.pl
-    ├── cq1.pl … cq4.pl          query + demo per CQ
+    ├── cq1.pl … cq4.pl, cq7.pl … cq9.pl   query + demo per CQ
+    ├── batik_cq7_pelanggaran.pl data pemakaian (CQ7)
+    ├── batik_cq9_una.pl         klaim daerah ganda (CQ9)
     ├── semua_cq.pl
     ├── uji_kb.pl
     ├── graf_kb.pl               ekspor KB ke diagram Graphviz
@@ -179,12 +204,12 @@ Panduan lengkap ada di [prolog/README.md](prolog/README.md).
 
 | CQ | Topik | PJ | Prolog | OWL / SPARQL |
 |---|---|---|---|---|
-| CQ1 | Transitivity | Raymond | selesai | belum |
-| CQ2 | Fakta + inheritance | Raymond | selesai | belum |
-| CQ3 | CWA vs OWA | Justin | selesai | belum |
-| CQ4 | Rule vs defined class | Justin | selesai | belum |
-| CQ5 | Exception | Farrel | belum | belum |
-| CQ6 | Symmetry | Farrel | belum | belum |
-| CQ7 | Deteksi pelanggaran | Indra | belum | belum |
-| CQ8 | Informasi tidak lengkap | Indra | belum | belum |
-| CQ9 | Unique Name Assumption | Indra | belum | belum |
+| CQ1 | Transitivity | Raymond | selesai | query ada |
+| CQ2 | Fakta + inheritance | Raymond | selesai | query ada |
+| CQ3 | CWA vs OWA | Justin | selesai | query ada |
+| CQ4 | Rule vs defined class | Justin | selesai | query ada |
+| CQ5 | Exception | Farrel | belum | query ada |
+| CQ6 | Symmetry | Farrel | belum | query ada |
+| CQ7 | Deteksi pelanggaran | Indra | selesai | query + data `.ttl` |
+| CQ8 | Informasi tidak lengkap | Indra | selesai | query ada |
+| CQ9 | Unique Name Assumption | Indra | selesai | query + data `.ttl` |

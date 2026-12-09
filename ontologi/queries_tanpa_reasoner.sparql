@@ -1,0 +1,41 @@
+### Query untuk tab "SPARQL Query" biasa di Protégé (TANPA reasoner, hanya fakta tersimpan).
+### Pembanding untuk queries_snap.sparql (Snap SPARQL, dengan reasoner).
+
+### CQ7 - Pemakaian motif larangan oleh rakyat (buka batik_cq7_pelanggaran.ttl)
+# Tanpa reasoner, kelas MotifLarangan tidak berisi apa-apa (defined class hanya
+# terisi lewat klasifikasi), jadi syaratnya ditulis langsung dengan dilarangUntuk.
+# Hasil: pemakaian_1, pemakaian_6, pemakaian_7. Query ini tetap jalan walaupun
+# ontologinya inconsistent, karena tidak memanggil reasoner.
+PREFIX : <http://example.org/batik#>
+SELECT ?pemakaian ?orang ?motif ?acara
+WHERE {
+  ?pemakaian :pemakai ?orang ;
+             :motifDipakai ?motif .
+  OPTIONAL { ?pemakaian :padaAcara ?acara . }
+  ?orang :berstatus :rakyat .
+  ?motif :dilarangUntuk :rakyat .
+}
+ORDER BY ?pemakaian
+
+### CQ7b - Pelanggaran untuk status apa pun (padanan rule pelanggaran/4 di Prolog)
+# Hasil: pemakaian_1, _4 (bangsawan), _6, _7.
+PREFIX : <http://example.org/batik#>
+SELECT ?pemakaian ?orang ?status ?motif
+WHERE {
+  ?pemakaian :pemakai ?orang ;
+             :motifDipakai ?motif .
+  ?orang :berstatus ?status .
+  ?motif :dilarangUntuk ?status .
+}
+ORDER BY ?pemakaian
+
+### CQ9 - Motif yang diklaim lebih dari satu daerah (buka batik_cq9_una.ttl)
+# Tanpa reasoner tidak ada owl:sameAs yang disimpulkan, jadi hasilnya hanya
+# parang_rusak (sama dengan Prolog).
+PREFIX : <http://example.org/batik#>
+SELECT DISTINCT ?motif ?daerah1 ?daerah2
+WHERE {
+  ?motif :berasalDari ?daerah1 .
+  ?motif :berasalDari ?daerah2 .
+  FILTER (STR(?daerah1) < STR(?daerah2))
+}

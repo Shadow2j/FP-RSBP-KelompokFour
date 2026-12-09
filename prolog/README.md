@@ -2,7 +2,7 @@
 
 Diuji dengan SWI-Prolog 9.0.4 dan 11.0.1. Semua 86 unit test lulus (`uji_kb.pl`).
 
-Cakupan: CQ1–CQ4. CQ5–CQ9 dikerjakan anggota lain dan belum dimuat di sini.
+Cakupan: CQ1–CQ4 dan CQ7–CQ9. CQ5–CQ6 dikerjakan anggota lain dan belum dimuat di sini.
 
 | File | Isi |
 |---|---|
@@ -11,8 +11,10 @@ Cakupan: CQ1–CQ4. CQ5–CQ9 dikerjakan anggota lain dan belum dimuat di sini.
 | `batik_aturan_dihapus.pl` | 14 fakta yang dihapus, untuk ditambahkan kembali |
 | `uji_kb.pl` | Unit test plunit, termasuk uji rule tetap berhenti walau data mengandung siklus |
 | `uji_monotonisitas.pl` | Membandingkan jawaban CQ sebelum/sesudah fakta yang dihapus dikembalikan |
-| `cq1.pl` … `cq4.pl` | Query + demo CQ1–CQ4, satu file per CQ. Memuat `batik_kb.pl` otomatis jika belum ada KB yang dimuat |
-| `semua_cq.pl` | Memuat `cq1`–`cq4` + `tampilkan_semua_cq` |
+| `cq1.pl` … `cq4.pl`, `cq7.pl` … `cq9.pl` | Query + demo per CQ, satu file per CQ. Memuat `batik_kb.pl` otomatis jika belum ada KB yang dimuat |
+| `batik_cq7_pelanggaran.pl` | Data pemakaian untuk CQ7 (dimuat otomatis oleh `cq7.pl`) |
+| `batik_cq9_una.pl` | Klaim daerah ganda untuk CQ9 (dimuat manual, karena mengubah jawaban CQ lain) |
+| `semua_cq.pl` | Memuat semua `cqN.pl` + `tampilkan_semua_cq` |
 | `CQ1_4_penjelasan.md` | Bahan laporan CQ1–CQ4: rule, query, hasil, analisis hipotesis |
 
 ## Melihat keseluruhan knowledge
@@ -87,6 +89,9 @@ Setiap query diakhiri titik (`.`). Tekan `;` untuk jawaban berikutnya, dan `w` u
 | CQ2 | Raymond | `demo_cq2.` / `demo_cq2(surakarta).` | tabel periode-motif-teknik |
 | CQ3 | Justin | `demo_cq3.` | motif boleh vs motif tercatat larangan |
 | CQ4 | Justin | `demo_cq4.` | motif sakral + upacara penyebabnya |
+| CQ7 | Indra | `demo_cq7.` | pelanggaran oleh rakyat, pelanggaran semua status, status tidak tercatat |
+| CQ8 | Indra | `demo_cq8.` | motif yang filosofinya belum tercatat |
+| CQ9 | Indra | `demo_cq9.` lalu `[batik_cq9_una].` dan `demo_cq9.` lagi | klaim daerah ganda (UNA) vs simulasi `owl:sameAs` |
 
 Semua CQ1–CQ4 sekaligus: `?- [semua_cq].` lalu `?- tampilkan_semua_cq.`
 
@@ -145,6 +150,9 @@ swipl -g uji_monotonisitas -t halt uji_monotonisitas.pl
 | CQ2 | `cq2(yogyakarta, L)` | hasil `Periode-Motif-[Teknik]`, urut periode lalu nama |
 | CQ3 | `cq3(L)`, `boleh_rakyat(M)` | `\+ dilarang_untuk(M, rakyat)` |
 | CQ4 | `cq4(L)`, `sakral(M)` | `cocok_untuk(M, A), is_a(A, upacara_sakral)` |
+| CQ7 | `cq7(L)`, `cq7_semua(L)`, `cq7_status_tidak_diketahui(L)` | `pelanggaran/4`: `berstatus(O, S), dilarang_untuk(M, S)` |
+| CQ8 | `cq8(L)` | `\+ filosofi(M, _)` |
+| CQ9 | `cq9(L)`, `cq9_simulasi_owl(L)` | `setof(D, berasal_dari(M, D), Ds)`, panjang > 1 |
 
 ## Keputusan pemodelan
 

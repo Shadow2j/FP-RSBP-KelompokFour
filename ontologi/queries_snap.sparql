@@ -79,7 +79,7 @@ ORDER BY ?motif
 # Snap SPARQL tidak bisa berjalan: itulah jawaban OWL untuk CQ7.
 # Query di bawah dijalankan pada batik.owl (konsisten, tanpa data
 # pemakaian) dan mengembalikan 0 baris; versi yang menemukan pelanggaran
-# ada di queries.sparql (tab SPARQL Query biasa, tanpa reasoner).
+# ada di queries_tanpa_reasoner.sparql (tab SPARQL Query biasa, tanpa reasoner).
 PREFIX : <http://example.org/batik#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 SELECT ?pemakaian ?orang ?motif

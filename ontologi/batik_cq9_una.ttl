@@ -1,0 +1,35 @@
+# batik_cq9_una.ttl -- klaim daerah ganda untuk CQ9 (PJ: Indra)
+# Padanan prolog/batik_cq9_una.pl.
+#
+# Cara pakai di Protégé: buka file ini (batik.owl harus ada di folder yang sama).
+#
+# Langkah 1 (blok AllDifferent tetap diberi tanda #), start reasoner:
+#   berasalDari functional + parang_rusak berasalDari yogyakarta DAN surakarta
+#   -> reasoner menyimpulkan yogyakarta owl:sameAs surakarta (OWL tidak memakai
+#      Unique Name Assumption). Akibatnya SEMUA motif Yogyakarta juga "berasal dari"
+#      Surakarta dan sebaliknya: query CQ9 di Snap SPARQL mengembalikan 27 motif,
+#      bukan hanya parang_rusak. Cek di tab Individuals: yogyakarta -> Same individual as.
+#
+# Langkah 2: hapus tanda # pada blok AllDifferent di bawah, start reasoner lagi
+#   -> ontologi INCONSISTENT: yogyakarta harus sama dengan surakarta (functional)
+#      sekaligus berbeda (AllDifferent).
+#
+# Prolog (UNA) hanya mendaftar parang_rusak dengan dua daerah, tanpa kesimpulan lain.
+
+@prefix :     <http://example.org/batik#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://example.org/batik/cq9> a owl:Ontology ;
+    owl:imports <http://example.org/batik> ;
+    rdfs:label "Batik CQ9: klaim daerah ganda (Unique Name Assumption)"@id .
+
+# [RISET] Parang Rusak berasal dari Mataram dan dipakai kedua keraton pecahannya
+# (Yogyakarta dan Surakarta, setelah Perjanjian Giyanti 1755); kedua kota mengklaimnya.
+:parang_rusak :berasalDari :surakarta .
+
+# --- Langkah 2: hapus tanda # pada 4 baris berikut ---
+# [] a owl:AllDifferent ;
+#    owl:distinctMembers ( :yogyakarta :surakarta :cirebon :pekalongan :lasem
+#                          :madura :banyuwangi :magetan :banten ) .

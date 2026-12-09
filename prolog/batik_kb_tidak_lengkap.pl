@@ -9,7 +9,7 @@
     Final Project RSBP 2026, Pasangan A: Rule-based (Prolog) vs Ontologi (OWL)
     PJ Prolog: Justin Valentino (fakta, rule, CQ3-CQ4).
     File ini HANYA knowledge (fakta + rule). Query CQ ada di cq1.pl ... cq4.pl.
-    CQ5-CQ9 dikerjakan anggota lain dan belum dimuat.
+    CQ5-CQ6 dikerjakan anggota lain dan belum dimuat. Rule CQ7-CQ9 di bagian 7.
 
     Konvensi nama: snake_case identik dengan ontologi Protege.
         turunan_dari/2      <-> turunanDari      (transitive)
@@ -22,6 +22,11 @@
         periode/2           <-> periode          (data property, xsd:integer)
         subkelas/2          <-> rdfs:subClassOf
         instance_of/2       <-> rdf:type
+        pemakai/2           <-> pemakai          (CQ7, Pemakaian -> Orang)
+        berstatus/2         <-> berstatus        (CQ7, Orang -> StatusSosial)
+        motif_dipakai/2     <-> motifDipakai     (CQ7)
+        pada_acara/2        <-> padaAcara        (CQ7)
+        motif_larangan/1    <-> MotifLarangan    (defined class)
 
     Sumber (kode dipakai di komentar):
       [D02]  Doellah, S. (2002). Batik: Pengaruh Zaman dan Lingkungan. Danar Hadi.
@@ -34,7 +39,9 @@
     File terkait:
       batik_kb_tidak_lengkap.pl  versi ~30% aturan pemakaian dihapus
       batik_aturan_dihapus.pl    fakta yang dihapus (untuk uji monotonisitas)
-      cq1.pl ... cq4.pl          query CQ1-CQ4 + demo
+      cq1.pl ... cq4.pl, cq7.pl ... cq9.pl   query + demo per CQ
+      batik_cq7_pelanggaran.pl   data pemakaian (CQ7)
+      batik_cq9_una.pl           klaim daerah ganda (CQ9)
       semua_cq.pl                memuat cq1-cq4 + tampilkan_semua_cq
       uji_kb.pl                  unit test (plunit)
       uji_monotonisitas.pl       uji monotonisitas
@@ -535,3 +542,59 @@ boleh_rakyat(M) :- motif(M), \+ dilarang_untuk(M, rakyat).
 
 % sakral(M): padanan defined class MotifSakral ≡ Motif ⊓ ∃cocokUntuk.UpacaraSakral. Dipakai CQ4.
 sakral(M) :- motif(M), cocok_untuk(M, A), is_a(A, upacara_sakral).
+
+/* ======================================================================
+   7. RULE CQ7-CQ9 (PJ: Indra)
+   Data pemakaian (CQ7) dan klaim daerah ganda (CQ9) disimpan di file
+   terpisah, sama seperti di ontologi (di OWL keduanya membuat ontologi
+   inconsistent atau mengubah jawaban CQ lain):
+       batik_cq7_pelanggaran.pl  <-> ontologi/batik_cq7_pelanggaran.ttl
+       batik_cq9_una.pl          <-> ontologi/batik_cq9_una.ttl
+   ====================================================================== */
+
+% Predikat data pemakaian (n-ary relation Pemakaian di ontologi).
+% Dinyatakan dynamic agar query tetap gagal dengan tenang jika data CQ7 belum dimuat.
+:- dynamic   pemakai/2, berstatus/2, motif_dipakai/2, pada_acara/2.
+:- multifile pemakai/2, berstatus/2, motif_dipakai/2, pada_acara/2.
+
+% motif_larangan(M): padanan defined class
+%   MotifLarangan ≡ Motif ⊓ ∃dilarangUntuk.{rakyat}
+motif_larangan(M) :- motif(M), dilarang_untuk(M, rakyat).
+
+% pelanggaran(P, Orang, Motif, Status): pemakaian P oleh Orang berstatus Status
+% memakai Motif yang dilarang untuk Status. Berlaku untuk status apa pun
+% (rakyat dan bangsawan); aksioma OWL hanya menulis kasus rakyat. Dipakai CQ7.
+pelanggaran(P, O, M, S) :-
+    instance_of(P, pemakaian), pemakai(P, O), motif_dipakai(P, M),
+    berstatus(O, S), dilarang_untuk(M, S).
+
+% status_belum_diketahui(P, Orang, Motif): pemakaian motif larangan oleh orang
+% yang statusnya tidak tercatat. CWA: bukan pelanggaran, karena berstatus/2 gagal.
+% OWL juga tidak menyimpulkan apa-apa (OWA), tetapi karena alasan berbeda. Dipakai CQ7.
+status_belum_diketahui(P, O, M) :-
+    instance_of(P, pemakaian), pemakai(P, O), motif_dipakai(P, M),
+    motif_larangan(M), \+ berstatus(O, _).
+
+% filosofi_belum_tercatat(M): motif tanpa fakta filosofi/2 (negation-as-failure). Dipakai CQ8.
+filosofi_belum_tercatat(M) :- motif(M), \+ filosofi(M, _).
+
+% klaim_daerah_ganda(M, Daerah): motif dengan lebih dari satu daerah asal tercatat.
+% Prolog memakai Unique Name Assumption: yogyakarta \== surakarta, jadi hasilnya
+% hanya daftar klaim, tanpa kesimpulan lain. Dipakai CQ9.
+klaim_daerah_ganda(M, Ds) :-
+    motif(M), setof(D, berasal_dari(M, D), Ds), Ds = [_, _|_].
+
+% --- Simulasi inferensi OWL untuk CQ9 (bahan pembanding, bukan perilaku asli Prolog) ---
+% berasalDari functional + tanpa UNA => dua daerah dari motif yang sama disimpulkan
+% sebagai individu yang sama (owl:sameAs). Di Prolog hal ini harus ditulis eksplisit.
+daerah_sama_langsung(D1, D2) :-
+    berasal_dari(M, D1), berasal_dari(M, D2), D1 \== D2.
+% daerah_sama(D1, D2): penutupan transitif sameAs, aman dari siklus
+daerah_sama(D1, D2) :- daerah_sama_(D1, D2, [D1]).
+daerah_sama_(D1, D2, _) :- daerah_sama_langsung(D1, D2).
+daerah_sama_(D1, D3, Dikunjungi) :-
+    daerah_sama_langsung(D1, D2), \+ memberchk(D2, Dikunjungi),
+    daerah_sama_(D2, D3, [D2|Dikunjungi]).
+% asal_menurut_owl(M, D): berasal_dari ditambah semua daerah yang "sama" (perilaku reasoner)
+asal_menurut_owl(M, D) :- berasal_dari(M, D).
+asal_menurut_owl(M, D) :- berasal_dari(M, D0), daerah_sama(D0, D).

@@ -21,7 +21,21 @@ test(cq2_hanya_geometris, [forall(cq2(yogyakarta, L)), true]) :-
     forall(member(_-M-_, L), is_a(M, motif_geometris)).
 test(cq3_cwa)       :- cq3(L), \+ memberchk(parang_rusak, L), memberchk(parang_kusumo, L).
 test(cq4) :- cq4([alas_alasan, bango_tulak, kawung_picis, parang_barong, parang_rusak, semen_gede_sawat_gurdo]).
+test(cq7_rakyat)    :- cq7([pemakaian_1-pak_budi-parang_rusak, pemakaian_6-bu_sri-kawung_sen,
+                              pemakaian_7-mas_joko-parang_klitik]).
+test(cq7_bangsawan) :- cq7_semua(L), memberchk(pemakaian_4-raden_arya-bangsawan-parang_barong, L).
+test(cq7_raja_boleh, [fail]) :- pelanggaran(pemakaian_3, _, _, _).
+test(cq7_status_tak_diketahui) :- cq7_status_tidak_diketahui([pemakaian_5-tamu_anonim-kawung_picis]).
+test(cq8) :- cq8([buketan, gentongan, nitik, parang_gendreh, rujak_senthe, sidomulyo, simbut]).
+test(cq9_tanpa_klaim_ganda) :- cq9([]).
 :- end_tests(cq).
+
+% CQ9 dengan data klaim ganda (batik_cq9_una.pl), dibersihkan lagi setelahnya
+:- begin_tests(cq9_una, [setup(assertz(user:berasal_dari(parang_rusak, surakarta))),
+                         cleanup(retract(user:berasal_dari(parang_rusak, surakarta)))]).
+test(cq9_prolog_una) :- cq9([parang_rusak-[surakarta, yogyakarta]]).
+test(cq9_simulasi_owl) :- cq9_simulasi_owl(L), length(L, 27), memberchk(truntum, L).
+:- end_tests(cq9_una).
 
 % Rule rekursif harus berhenti walau data mengandung siklus
 :- begin_tests(tanpa_loop, [setup(tambah_siklus), cleanup(hapus_siklus)]).
