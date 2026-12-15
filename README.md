@@ -32,11 +32,12 @@ acara
 │       └── pernikahan_keraton
 └── acara_harian
 
-daerah                     (tanpa subclass)
-teknik
-status_sosial
-orang                      (data CQ7)
-pemakaian
+# class tanpa subclass; isinya individual (lihat tabel di bawah)
+daerah                     # 9 individual: yogyakarta, surakarta, ...
+teknik                     # 3 individual: tulis, cap, kombinasi
+status_sosial              # 3 individual: raja, bangsawan, rakyat
+orang                      # 6 individual, hanya di data CQ7
+pemakaian                  # 7 individual, hanya di data CQ7
 ```
 
 **Diagram 1. Hierarki class motif dan 37 individual motif**
