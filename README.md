@@ -218,8 +218,8 @@ Panduan lengkap ada di [prolog/README.md](prolog/README.md).
 | CQ2 | Fakta + inheritance | Raymond | selesai | query ada |
 | CQ3 | CWA vs OWA | Justin | selesai | query ada |
 | CQ4 | Rule vs defined class | Justin | selesai | query ada |
-| CQ5 | Exception | Farrel (OWL), Justin (Prolog) | selesai | query ada |
-| CQ6 | Symmetry | Farrel (OWL), Justin (Prolog) | selesai | query ada |
+| CQ5 | Exception | Farrel | selesai | query ada |
+| CQ6 | Symmetry | Farrel | selesai | query ada |
 | CQ7 | Deteksi pelanggaran | Indra | selesai | query + data `.ttl` |
 | CQ8 | Informasi tidak lengkap | Indra | selesai | query ada |
 | CQ9 | Unique Name Assumption | Indra | selesai | query + data `.ttl` |
