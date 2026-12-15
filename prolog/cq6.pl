@@ -3,7 +3,7 @@
     Motif yang mirip Kawung (dua arah)? Rule mirip/2 ada di batik_kb.pl (bagian 6b).
     Fakta mirip_dengan/2 dicatat satu arah, sama seperti di ontologi.
         swipl -g demo_cq6 -t halt cq6.pl
-    Padanan SPARQL: CQ6 (reasoner, symmetric) dan CQ6-UNION di ontologi/queries_snap.sparql.
+    Padanan SPARQL: CQ6 (reasoner, symmetric) di ontologi/queries_snap.sparql.
 */
 :- ( current_predicate(motif/1) -> true ; ensure_loaded(batik_kb) ).
 :- use_module(library(time)).

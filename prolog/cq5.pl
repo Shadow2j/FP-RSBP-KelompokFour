@@ -4,7 +4,7 @@
     Rule boleh_di_pernikahan/2 dan pengecualian_pernikahan/2 ada di batik_kb.pl (bagian 6b).
         swipl -g demo_cq5 -t halt cq5.pl
     Versi tidak lengkap: ?- [batik_kb_tidak_lengkap, cq5].
-    Padanan SPARQL: CQ5a dan CQ5b di ontologi/queries_snap.sparql.
+    Padanan SPARQL: CQ5 (UNION rakyat dan raja) di ontologi/queries_snap.sparql.
 */
 % Muat KB lengkap hanya jika belum ada KB yang dimuat (versi tidak lengkap boleh dimuat lebih dulu)
 :- ( current_predicate(motif/1) -> true ; ensure_loaded(batik_kb) ).
