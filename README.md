@@ -31,6 +31,12 @@ acara
 │       ├── pernikahan_rakyat
 │       └── pernikahan_keraton
 └── acara_harian
+
+daerah                     (tanpa subclass)
+teknik
+status_sosial
+orang                      (data CQ7)
+pemakaian
 ```
 
 **Diagram 1. Hierarki class motif dan 37 individual motif**
