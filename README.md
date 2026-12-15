@@ -12,30 +12,15 @@ Diagram dibuat otomatis dari KB oleh [`prolog/graf_kb.pl`](prolog/graf_kb.pl) (p
 
 ### Hierarki class
 
-```
-motif
-├── motif_geometris
-│   ├── parang
-│   ├── kawung
-│   └── ceplok
-├── motif_nongeometris
-│   ├── semen
-│   └── mega_mendung
-├── motif_keraton          (sumbu kedua: lingkungan asal)
-└── motif_pesisiran
-
-acara
-├── upacara_adat
-│   ├── upacara_sakral
-│   └── pernikahan
-│       ├── pernikahan_rakyat
-│       └── pernikahan_keraton
-└── acara_harian
-```
+Ada dua hierarki: `motif` dan `acara`. Motif punya sumbu kedua, lingkungan asal (`motif_keraton`, `motif_pesisiran`, subclass langsung `motif`), yang di Diagram 1 ditampilkan lewat warna.
 
 **Diagram 1. Hierarki class motif dan 37 individual motif**
 
 ![Hierarki class dan 37 motif](docs/graf_hierarki.png)
+
+**Diagram 2. Hierarki class acara dan 9 individual acara**
+
+![Hierarki class acara](docs/graf_hierarki_acara.png)
 
 ### Individual non-motif
 
@@ -96,20 +81,11 @@ Setiap motif juga punya `warna_dominan` dan (kecuali 7 motif) `filosofi`; lihat 
 
 ### Turunan motif (`turunan_dari`, transitif)
 
-```
-parang_rusak ── parang_barong, parang_gendreh, parang_kusumo
-             └─ parang_klitik ── parang_curigo*
-kawung_picis ── kawung_bribil ── kawung_sen*
-sidoluhur    ── sidoasih
-             └─ sidomukti ── sidomulyo*
-mega_mendung_klasik ── wadasan*
-```
-
-**Diagram 2. Turunan motif (`turunan_dari`)**
+**Diagram 3. Turunan motif (`turunan_dari`)**
 
 ![Turunan motif](docs/graf_turunan.png)
 
-`*` = [KURASI], dugaan tim dari kemiripan bentuk, perlu verifikasi.
+Garis putus = [KURASI] (parang_curigo, kawung_sen, sidomulyo, wadasan), dugaan tim dari kemiripan bentuk, perlu verifikasi.
 
 ### Aturan pemakaian
 
@@ -129,7 +105,7 @@ mega_mendung_klasik ── wadasan*
 | panggih_keraton | truntum, sidomukti, parang_kusumo, alas_alasan |
 | kegiatan_harian | mega_mendung_klasik, buketan, jlamprang, gajah_oling, pring_sedapur |
 
-**Diagram 3. Aturan pemakaian: motif untuk acara (`cocok_untuk`) dan larangan per status sosial (`dilarang_untuk`)**
+**Diagram 4. Aturan pemakaian: motif untuk acara (`cocok_untuk`) dan larangan per status sosial (`dilarang_untuk`)**
 
 ![Aturan pemakaian: cocok_untuk dan dilarang_untuk](docs/graf_pemakaian.png)
 

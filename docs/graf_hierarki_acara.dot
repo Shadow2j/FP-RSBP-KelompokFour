@@ -1,0 +1,39 @@
+digraph hierarki_acara {
+  rankdir=RL; fontname="Helvetica"; nodesep=0.15; ranksep=0.5; dpi=150;
+  node [fontname="Helvetica", fontsize=11, style="rounded,filled", shape=box];
+  edge [fontname="Helvetica", fontsize=9, color="#555555"];
+  subgraph cluster_legenda { label="Legenda"; style=dashed; fontsize=10;
+    lg_c [label="class", style=filled, fillcolor="#444444", fontcolor=white];
+    lg_a [label="individual acara", fillcolor="#d8ecd3"]; }
+  acara [style=filled, fillcolor="#444444", fontcolor=white];
+  upacara_adat [style=filled, fillcolor="#444444", fontcolor=white];
+  acara_harian [style=filled, fillcolor="#444444", fontcolor=white];
+  upacara_sakral [style=filled, fillcolor="#444444", fontcolor=white];
+  pernikahan [style=filled, fillcolor="#444444", fontcolor=white];
+  pernikahan_rakyat [style=filled, fillcolor="#444444", fontcolor=white];
+  pernikahan_keraton [style=filled, fillcolor="#444444", fontcolor=white];
+  upacara_adat -> acara [label="subClassOf"];
+  acara_harian -> acara [label="subClassOf"];
+  upacara_sakral -> upacara_adat [label="subClassOf"];
+  pernikahan -> upacara_adat [label="subClassOf"];
+  pernikahan_rakyat -> pernikahan [label="subClassOf"];
+  pernikahan_keraton -> pernikahan [label="subClassOf"];
+  jumenengan [fillcolor="#d8ecd3"];
+  jumenengan -> upacara_sakral [style=dashed, arrowhead=empty];
+  labuhan [fillcolor="#d8ecd3"];
+  labuhan -> upacara_sakral [style=dashed, arrowhead=empty];
+  ruwatan [fillcolor="#d8ecd3"];
+  ruwatan -> upacara_sakral [style=dashed, arrowhead=empty];
+  tingkeban [fillcolor="#d8ecd3"];
+  tingkeban -> upacara_adat [style=dashed, arrowhead=empty];
+  layatan [fillcolor="#d8ecd3"];
+  layatan -> upacara_adat [style=dashed, arrowhead=empty];
+  midodareni [fillcolor="#d8ecd3"];
+  midodareni -> pernikahan [style=dashed, arrowhead=empty];
+  panggih_rakyat [fillcolor="#d8ecd3"];
+  panggih_rakyat -> pernikahan_rakyat [style=dashed, arrowhead=empty];
+  panggih_keraton [fillcolor="#d8ecd3"];
+  panggih_keraton -> pernikahan_keraton [style=dashed, arrowhead=empty];
+  kegiatan_harian [fillcolor="#d8ecd3"];
+  kegiatan_harian -> acara_harian [style=dashed, arrowhead=empty];
+}

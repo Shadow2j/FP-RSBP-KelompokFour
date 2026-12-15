@@ -3,6 +3,7 @@
     Cara pakai (dari folder prolog/, Graphviz terpasang):
       swipl -g main -t halt graf_kb.pl
       dot -Tpng ../docs/graf_hierarki.dot  -o ../docs/graf_hierarki.png
+      dot -Tpng ../docs/graf_hierarki_acara.dot -o ../docs/graf_hierarki_acara.png
       dot -Tpng ../docs/graf_turunan.dot   -o ../docs/graf_turunan.png
       dot -Tpng ../docs/graf_pemakaian.dot -o ../docs/graf_pemakaian.png
 */
@@ -10,6 +11,7 @@
 
 main :-
     tulis('../docs/graf_hierarki.dot',  hierarki),
+    tulis('../docs/graf_hierarki_acara.dot', hierarki_acara),
     tulis('../docs/graf_turunan.dot',   turunan_graf),
     tulis('../docs/graf_pemakaian.dot', pemakaian).
 
@@ -48,6 +50,22 @@ hierarki :-
              once(( instance_of(M, K), kelas_bentuk(K) )),
              format("  ~w [label=\"~w\\n~w, ~w\", fillcolor=\"~w\"];~n  ~w -> ~w [style=dashed, arrowhead=empty];~n",
                     [M, M, D, P, C, M, K]) )),
+    format("}~n").
+
+%% 1b. Hierarki class acara + individual acara (instance_of)
+kelas_acara(K) :- ( K = acara ; subkelas_trans(K, acara) ).
+
+hierarki_acara :-
+    header(hierarki_acara, 'RL'),
+    format("  subgraph cluster_legenda { label=\"Legenda\"; style=dashed; fontsize=10;~n"),
+    format("    lg_c [label=\"class\", style=filled, fillcolor=\"#444444\", fontcolor=white];~n"),
+    format("    lg_a [label=\"individual acara\", fillcolor=\"#d8ecd3\"]; }~n"),
+    forall(kelas_acara(K),
+           format("  ~w [style=filled, fillcolor=\"#444444\", fontcolor=white];~n", [K])),
+    forall(( subkelas(A, B), kelas_acara(A) ),
+           format("  ~w -> ~w [label=\"subClassOf\"];~n", [A, B])),
+    forall(( instance_of(I, K), kelas_acara(K) ),
+           format("  ~w [fillcolor=\"#d8ecd3\"];~n  ~w -> ~w [style=dashed, arrowhead=empty];~n", [I, I, K])),
     format("}~n").
 
 %% 2. Turunan motif; garis putus = [KURASI] (dibaca dari komentar di batik_kb.pl)
