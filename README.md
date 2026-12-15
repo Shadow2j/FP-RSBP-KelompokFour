@@ -162,6 +162,7 @@ Rule rekursif membawa daftar simpul dikunjungi, jadi tetap berhenti walau data m
     ├── batik_cq7_pelanggaran.pl data pemakaian (CQ7)
     ├── batik_cq9_una.pl         klaim daerah ganda (CQ9)
     ├── semua_cq.pl
+    ├── hierarki.pl              hierarki class sebagai pohon teks
     ├── uji_kb.pl
     ├── graf_kb.pl               ekspor KB ke diagram Graphviz
     └── uji_monotonisitas.pl
