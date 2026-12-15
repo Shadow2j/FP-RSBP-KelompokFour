@@ -4,7 +4,7 @@
     Final Project RSBP 2026, Pasangan A: Rule-based (Prolog) vs Ontologi (OWL)
     PJ Prolog: Justin Valentino (fakta, rule, CQ3-CQ4).
     File ini HANYA knowledge (fakta + rule). Query CQ ada di cq1.pl ... cq4.pl.
-    Fakta dan rule CQ5 di bagian 6b. Rule CQ7-CQ9 di bagian 7.
+    Fakta dan rule CQ5-CQ6 di bagian 6b. Rule CQ7-CQ9 di bagian 7.
 
     Konvensi nama: snake_case identik dengan ontologi Protege.
         turunan_dari/2      <-> turunanDari      (transitive)
@@ -539,18 +539,23 @@ boleh_rakyat(M) :- motif(M), \+ dilarang_untuk(M, rakyat).
 sakral(M) :- motif(M), cocok_untuk(M, A), is_a(A, upacara_sakral).
 
 /* ======================================================================
-   6b. FAKTA DAN RULE CQ5
+   6b. FAKTA DAN RULE CQ5-CQ6
    dilarang_pada/2 <-> dilarangPada (Motif -> Acara)
+   mirip_dengan/2  <-> miripDengan  (symmetric di ontologi)
    Fakta di sini sama dengan individual di ontologi/batik.owl.
    ====================================================================== */
-:- dynamic   dilarang_pada/2.
-:- multifile dilarang_pada/2.
+:- dynamic   dilarang_pada/2, mirip_dengan/2.
+:- multifile dilarang_pada/2, mirip_dengan/2.
 
 % --- dilarang_pada(Motif, Acara): pengecualian per acara, bukan per status ---
 dilarang_pada(parang_rusak,  panggih_rakyat).  % [PD27] parang larangan tidak dipakai pengantin rakyat
 dilarang_pada(parang_barong, panggih_rakyat).  % [PD27]
 dilarang_pada(parang_klitik, panggih_rakyat).  % [PD27]
 dilarang_pada(parang_kusumo, panggih_rakyat).  % [KURASI] parang_kusumo dipakai di panggih keraton; verifikasi
+
+% --- mirip_dengan(A, B): dicatat SATU arah saja, seperti di ontologi ---
+mirip_dengan(kawung_bribil, kawung_picis).    % [KURASI] varian ukuran bulatan kawung
+mirip_dengan(kawung_picis,  kawung_sen).      % [KURASI] varian ukuran bulatan kawung
 
 % CQ5 -- Exception (default + pengecualian, lewat negation-as-failure).
 % Default: motif yang cocok untuk acara pernikahan apa pun boleh dipakai di pernikahan.
@@ -571,6 +576,11 @@ pengecualian_pernikahan(M, Status) :- dilarang_untuk(M, Status).
 pengecualian_pernikahan(M, Status) :-
     pernikahan_untuk_status(Status, JenisPernikahan),
     dilarang_pada(M, A), is_a(A, JenisPernikahan).
+
+% CQ6 -- Symmetry. Rule dua arah TANPA rekursi, sehingga tidak bisa loop.
+% (Versi naif  mirip(X,Y) :- mirip(Y,X).  akan loop tanpa henti; lihat cq6.pl.)
+mirip(X, Y) :- mirip_dengan(X, Y).
+mirip(X, Y) :- mirip_dengan(Y, X), \+ mirip_dengan(X, Y).
 
 /* ======================================================================
    7. RULE CQ7-CQ9 (PJ: Indra)
