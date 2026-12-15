@@ -21,6 +21,14 @@ test(cq2_hanya_geometris, [forall(cq2(yogyakarta, L)), true]) :-
     forall(member(_-M-_, L), is_a(M, motif_geometris)).
 test(cq3_cwa)       :- cq3(L), \+ memberchk(parang_rusak, L), memberchk(parang_kusumo, L).
 test(cq4) :- cq4([alas_alasan, bango_tulak, kawung_picis, parang_barong, parang_rusak, semen_gede_sawat_gurdo]).
+test(cq5_rakyat)    :- cq5(rakyat, L), \+ memberchk(parang_kusumo, L), memberchk(truntum, L).
+test(cq5_raja)      :- cq5(raja, L), memberchk(parang_kusumo, L).
+test(cq5_beda)      :- cq5_beda([parang_kusumo]).
+test(cq5_alasan)    :- cq5_alasan(rakyat, [parang_kusumo-dilarang_pada(panggih_rakyat)]).
+test(cq6_dua_arah)  :- cq6(kawung_picis, [kawung_bribil, kawung_sen]).
+test(cq6_balik)     :- cq6(kawung_sen, [kawung_picis]).
+test(cq6_satu_arah) :- cq6_satu_arah(kawung_picis, [kawung_bribil]).
+test(cq6_tanpa_duplikat) :- findall(X, mirip(kawung_picis, X), L), msort(L, S), sort(L, S).
 test(cq7_rakyat)    :- cq7([pemakaian_1-pak_budi-parang_rusak, pemakaian_6-bu_sri-kawung_sen,
                               pemakaian_7-mas_joko-parang_klitik]).
 test(cq7_bangsawan) :- cq7_semua(L), memberchk(pemakaian_4-raden_arya-bangsawan-parang_barong, L).
@@ -48,4 +56,6 @@ hapus_siklus :-
 test(turunan_siklus) :- call_with_time_limit(2, cq1(parang_rusak, L)), memberchk(parang_rusak, L).
 test(is_a_siklus)    :- call_with_time_limit(2, findall(K, is_a(parang_rusak, K), _)).
 test(semua_cq_berhenti) :- call_with_time_limit(5, with_output_to(string(_), tampilkan_semua_cq)).
+test(cq6_siklus)     :- call_with_time_limit(2, findall(X, mirip(_, X), _)).
+test(cq6_naif_loop)  :- naif_loop(kawung_picis, parang_rusak).
 :- end_tests(tanpa_loop).

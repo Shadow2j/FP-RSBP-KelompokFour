@@ -175,7 +175,7 @@ Rule rekursif membawa daftar simpul dikunjungi, jadi tetap berhenti walau data m
     ├── batik_kb.pl              knowledge base (fakta + rule)
     ├── batik_kb_tidak_lengkap.pl
     ├── batik_aturan_dihapus.pl
-    ├── cq1.pl … cq4.pl, cq7.pl … cq9.pl   query + demo per CQ
+    ├── cq1.pl … cq9.pl               query + demo per CQ
     ├── batik_cq7_pelanggaran.pl data pemakaian (CQ7)
     ├── batik_cq9_una.pl         klaim daerah ganda (CQ9)
     ├── semua_cq.pl
@@ -208,8 +208,8 @@ Panduan lengkap ada di [prolog/README.md](prolog/README.md).
 | CQ2 | Fakta + inheritance | Raymond | selesai | query ada |
 | CQ3 | CWA vs OWA | Justin | selesai | query ada |
 | CQ4 | Rule vs defined class | Justin | selesai | query ada |
-| CQ5 | Exception | Farrel | belum | query ada |
-| CQ6 | Symmetry | Farrel | belum | query ada |
+| CQ5 | Exception | Farrel (OWL), Justin (Prolog) | selesai | query ada |
+| CQ6 | Symmetry | Farrel (OWL), Justin (Prolog) | selesai | query ada |
 | CQ7 | Deteksi pelanggaran | Indra | selesai | query + data `.ttl` |
 | CQ8 | Informasi tidak lengkap | Indra | selesai | query ada |
 | CQ9 | Unique Name Assumption | Indra | selesai | query + data `.ttl` |
