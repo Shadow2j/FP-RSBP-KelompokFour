@@ -128,7 +128,7 @@ cq3([]).
 1. Kesimpulan **non-monoton**: menambah fakta bisa menghapus jawaban (terbukti di `uji_monotonisitas.pl`).
 2. Data yang tidak lengkap menghasilkan jawaban yang salah tanpa peringatan (`parang_barong`, motif khusus raja, dinyatakan boleh bagi rakyat).
 
-SPARQL `MINUS` (query CQ3 di `ontologi/queries_snap.sparql`) berperilaku sama (CWA pada data): hasilnya 25 motif, sama dengan Prolog. DL Query `Motif and not (dilarangUntuk value rakyat)` dengan open world assumption menghasilkan **kosong**, karena reasoner tidak bisa menyimpulkan bahwa larangan *tidak ada*, kecuali ditambah closure axiom per motif. **Hipotesis terbukti di sisi Prolog.**
+SPARQL `FILTER NOT EXISTS` (query CQ3 di `ontologi/queries_snap.sparql`) berperilaku sama (CWA pada data): hasilnya 25 motif, sama dengan Prolog. DL Query `Motif and not (dilarangUntuk value rakyat)` dengan open world assumption menghasilkan **kosong**, karena reasoner tidak bisa menyimpulkan bahwa larangan *tidak ada*, kecuali ditambah closure axiom per motif. **Hipotesis terbukti di sisi Prolog.**
 
 ---
 
