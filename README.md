@@ -12,7 +12,26 @@ Diagram dibuat otomatis dari KB oleh [`prolog/graf_kb.pl`](prolog/graf_kb.pl) (p
 
 ### Hierarki class
 
-Ada dua hierarki: `motif` dan `acara`. Motif punya sumbu kedua, lingkungan asal (`motif_keraton`, `motif_pesisiran`, subclass langsung `motif`), yang di Diagram 1 ditampilkan lewat warna.
+```
+motif
+├── motif_geometris
+│   ├── parang
+│   ├── kawung
+│   └── ceplok
+├── motif_nongeometris
+│   ├── semen
+│   └── mega_mendung
+├── motif_keraton          (sumbu kedua: lingkungan asal)
+└── motif_pesisiran
+
+acara
+├── upacara_adat
+│   ├── upacara_sakral
+│   └── pernikahan
+│       ├── pernikahan_rakyat
+│       └── pernikahan_keraton
+└── acara_harian
+```
 
 **Diagram 1. Hierarki class motif dan 37 individual motif**
 
