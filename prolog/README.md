@@ -2,7 +2,7 @@
 
 Diuji dengan SWI-Prolog 9.0.4 dan 11.0.1. Semua 86 unit test lulus (`uji_kb.pl`).
 
-Cakupan: CQ1–CQ4 dan CQ7–CQ9. CQ5–CQ6 dikerjakan anggota lain dan belum dimuat di sini.
+Cakupan: CQ1–CQ9. CQ5–CQ6 (`cq5.pl`, `cq6.pl`, fakta `dilarang_pada/2` dan `mirip_dengan/2` di bagian 6b KB) masih draft.
 
 | File | Isi |
 |---|---|
