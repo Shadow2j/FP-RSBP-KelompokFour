@@ -33,6 +33,8 @@ acara
 └── acara_harian
 ```
 
+**Diagram 1. Hierarki class motif dan 37 individual motif**
+
 ![Hierarki class dan 37 motif](docs/graf_hierarki.png)
 
 ### Individual non-motif
@@ -102,6 +104,9 @@ sidoluhur    ── sidoasih
              └─ sidomukti ── sidomulyo*
 mega_mendung_klasik ── wadasan*
 ```
+
+**Diagram 2. Turunan motif (`turunan_dari`)**
+
 ![Turunan motif](docs/graf_turunan.png)
 
 `*` = [KURASI], dugaan tim dari kemiripan bentuk, perlu verifikasi.
@@ -123,6 +128,8 @@ mega_mendung_klasik ── wadasan*
 | panggih_rakyat | truntum, sidomukti, sidoluhur, sidoasih, grompol, wahyu_tumurun, sekar_jagad |
 | panggih_keraton | truntum, sidomukti, parang_kusumo, alas_alasan |
 | kegiatan_harian | mega_mendung_klasik, buketan, jlamprang, gajah_oling, pring_sedapur |
+
+**Diagram 3. Aturan pemakaian: motif untuk acara (`cocok_untuk`) dan larangan per status sosial (`dilarang_untuk`)**
 
 ![Aturan pemakaian: cocok_untuk dan dilarang_untuk](docs/graf_pemakaian.png)
 

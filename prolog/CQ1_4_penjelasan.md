@@ -16,17 +16,17 @@ Pembagian file: `batik_kb.pl` hanya berisi knowledge (fakta + rule umum seperti 
 | CQ | Jenis | Baris rule Prolog | Ekspresivitas | Inferensi | Versi tidak lengkap | Hipotesis |
 |---|---|---|---|---|---|---|
 | CQ1 | Transitivity | 7 (`turunan/2` + `cq1/2`) | perlu trik: rule rekursif + daftar simpul dikunjungi | ±105 | sama (tak ada fakta turunan yang dihapus) | terbukti |
-| CQ2 | Fakta + inheritance | 16 (`subkelas_trans` 5, `is_a` 3, `cq2` 8) | perlu trik: rule subclass rekursif + `sort/4` | ±32.000 | sama | terbukti (hasil 12 motif) |
+| CQ2 | Fakta + inheritance | 16 (`subkelas_trans` 5, `is_a` 3, `cq2` 8) | perlu trik: rule subclass rekursif + `sort/4` | ±1.370 | sama | terbukti (hasil 12 motif) |
 | CQ3 | CWA vs OWA | 3 (`boleh_rakyat/1` + `cq3/1`) | langsung: `\+` | ±100 | 29 motif (lengkap: 25) | terbukti, non-monoton |
 | CQ4 | Rule vs defined class | 3 (`sakral/1` + `cq4/1`), memakai ulang `is_a` | langsung | ±765 | 4 motif (lengkap: 6) | terbukti, monoton |
 
-Inferensi diukur dengan `call_time/2` pada KB lengkap; angkanya bergeser beberapa inferensi antar-run.
+Inferensi diukur dengan `call_time/2` pada KB lengkap; angkanya bergeser beberapa inferensi antar-run. Panggilan pertama dalam satu sesi lebih mahal karena SWI-Prolog memuat otomatis predikat library yang dipakai (mis. CQ2 ±33.000 karena `list_to_set/2`); angka di tabel diambil dari panggilan kedua.
 
 ---
 
 ## CQ1: turunan langsung/tidak langsung dari motif induk
 
-**Rule** (`batik_kb.pl:519-523`, query `cq1.pl:10-12`):
+**Rule** (`batik_kb.pl:526-530`, query `cq1.pl:10-12`):
 
 ```prolog
 turunan(T, Induk) :- turunan_(T, Induk, [T]).
@@ -56,7 +56,7 @@ Catatan data: hasil tidak langsung bergantung pada `turunan_dari(parang_curigo, 
 
 ## CQ2: motif geometris asal Yogyakarta beserta teknik, urut periode
 
-**Rule** (`batik_kb.pl:507-516`, query `cq2.pl:11-18`):
+**Rule** (`batik_kb.pl:514-523`, query `cq2.pl:11-18`):
 
 ```prolog
 subkelas_trans(A, B) :- subkelas_trans(A, B, [A]).
@@ -100,14 +100,14 @@ cq2(Daerah, Hasil) :-
 
 **Analisis:** Tidak ada motif yang tercatat langsung sebagai `motif_geometris` kecuali `udan_liris` dan `rujak_senthe`. Sisanya masuk lewat `parang`, `kawung`, atau `ceplok`. Jadi Prolog butuh `is_a/2` dan `subkelas_trans/2` yang rekursif. Urutan dibuat dengan `sort/4` (periode, lalu nama). Di OWL, keanggotaan `MotifGeometris` langsung didapat dari hierarki class (`rdfs:subClassOf`). SPARQL memakai `FILTER` dan `ORDER BY ?periode ?motif`. Hasilnya harus sama. **Hipotesis terbukti di sisi Prolog**; kesamaan hasil dicek setelah query SPARQL jadi.
 
-Biaya: sekitar 32.000 inferensi, paling mahal dari CQ1–CQ4, karena `is_a` dicoba untuk semua 37 motif sebelum filter daerah. Jika urutan goal ditukar (`berasal_dari` dulu), biaya turun. Ini tidak dilakukan agar urutan goal tetap sejajar dengan definisi CQ.
+Biaya: sekitar 1.370 inferensi, paling mahal dari CQ1–CQ4 karena `is_a/2` (dengan `subkelas_trans/2` rekursif) dicoba untuk semua 37 motif sebelum filter daerah. Pada panggilan pertama dalam satu sesi angkanya sekitar 33.000, tetapi selisih itu ongkos autoload `list_to_set/2` dari `library(lists)`, bukan ongkos query: jika library dimuat lebih dulu, panggilan pertama pun 1.370. Urutan goal tidak ditukar (`berasal_dari` dulu) agar tetap sejajar dengan definisi CQ.
 
 
 ---
 
 ## CQ3: motif yang boleh dipakai rakyat biasa
 
-**Rule** (`batik_kb.pl:529`, query `cq3.pl:11-12`):
+**Rule** (`batik_kb.pl:536`, query `cq3.pl:11-12`):
 
 ```prolog
 boleh_rakyat(M) :- motif(M), \+ dilarang_untuk(M, rakyat).
@@ -134,7 +134,7 @@ SPARQL `FILTER NOT EXISTS` berperilaku sama (CWA pada data). DL Query `Motif and
 
 ## CQ4: motif yang tergolong sakral
 
-**Rule** (`batik_kb.pl:532`, query `cq4.pl:11-12`):
+**Rule** (`batik_kb.pl:539`, query `cq4.pl:11-12`):
 
 ```prolog
 % padanan defined class MotifSakral ≡ Motif ⊓ ∃cocokUntuk.UpacaraSakral
