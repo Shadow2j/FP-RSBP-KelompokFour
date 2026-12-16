@@ -539,7 +539,7 @@ boleh_rakyat(M) :- motif(M), \+ dilarang_untuk(M, rakyat).
 sakral(M) :- motif(M), cocok_untuk(M, A), is_a(A, upacara_sakral).
 
 /* ======================================================================
-   6b. FAKTA DAN RULE CQ5-CQ6
+   6b. FAKTA DAN RULE CQ5-CQ6 (Farrel)
    dilarang_pada/2 <-> dilarangPada (Motif -> Acara)
    mirip_dengan/2  <-> miripDengan  (symmetric di ontologi)
    Fakta di sini sama dengan individual di ontologi/batik.owl.

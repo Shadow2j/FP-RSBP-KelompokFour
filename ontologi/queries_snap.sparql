@@ -34,44 +34,35 @@ SELECT DISTINCT ?motif
 WHERE { ?motif rdf:type :MotifSakral . }
 ORDER BY ?motif
 
-### CQ5a - Motif boleh dipakai RAKYAT di pernikahan (exception)
+### CQ5 - Motif boleh dipakai RAKYAT dan RAJA di pernikahan (larangan rakyat tidak berlaku untuk raja) (exception)
 PREFIX : <http://example.org/batik#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-SELECT DISTINCT ?motif
+SELECT DISTINCT ?status ?motif
 WHERE {
-  ?motif :cocokUntuk ?acara .
-  ?acara rdf:type :Pernikahan .
-  MINUS { ?motif :dilarangUntuk :rakyat . }
-  MINUS { ?motif :dilarangPada ?p . ?p rdf:type :PernikahanRakyat . }
+  {
+    ?motif :cocokUntuk ?acara .
+    ?acara rdf:type :Pernikahan .
+    ?status rdf:type :StatusSosial .
+    FILTER (?status = :rakyat)
+    MINUS { ?motif :dilarangUntuk :rakyat . }
+    MINUS { ?motif :dilarangPada ?p . ?p rdf:type :PernikahanRakyat . }
+  }
+  UNION
+  {
+    ?motif :cocokUntuk ?acara .
+    ?acara rdf:type :Pernikahan .
+    ?status rdf:type :StatusSosial .
+    FILTER (?status = :raja)
+    MINUS { ?motif :dilarangUntuk :raja . }
+    MINUS { ?motif :dilarangPada ?p . ?p rdf:type :PernikahanKeraton . }
+  }
 }
-ORDER BY ?motif
+ORDER BY ?status ?motif
 
-### CQ5b - Motif boleh dipakai RAJA di pernikahan (larangan rakyat tidak berlaku)
-PREFIX : <http://example.org/batik#>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-SELECT DISTINCT ?motif
-WHERE {
-  ?motif :cocokUntuk ?acara .
-  ?acara rdf:type :Pernikahan .
-  MINUS { ?motif :dilarangUntuk :raja . }
-  MINUS { ?motif :dilarangPada ?p . ?p rdf:type :PernikahanKeraton . }
-}
-ORDER BY ?motif
-
-### CQ6 - Motif yang mirip kawung_picis (symmetric dari reasoner, satu arah cukup)
+### CQ6 - Motif yang mirip kawung_picis (symmetric)
 PREFIX : <http://example.org/batik#>
 SELECT DISTINCT ?motif
 WHERE { ?motif :miripDengan :kawung_picis . }
-ORDER BY ?motif
-
-### CQ6-UNION - versi dua arah eksplisit (untuk syarat UNION; hasil sama dengan CQ6)
-PREFIX : <http://example.org/batik#>
-SELECT DISTINCT ?motif
-WHERE {
-  { ?motif :miripDengan :kawung_picis . }
-  UNION
-  { :kawung_picis :miripDengan ?motif . }
-}
 ORDER BY ?motif
 
 ### CQ7 - Pemakaian motif larangan oleh rakyat

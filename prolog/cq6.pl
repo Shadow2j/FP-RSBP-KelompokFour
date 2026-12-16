@@ -1,5 +1,5 @@
 :- encoding(utf8).
-/*  cq6.pl -- CQ6 Symmetry (PJ: Farrel (OWL), Justin (Prolog))
+/*  cq6.pl -- CQ6 Symmetry (PJ: Farrel)
     Motif yang mirip Kawung (dua arah)? Rule mirip/2 ada di batik_kb.pl (bagian 6b).
     Fakta mirip_dengan/2 dicatat satu arah, sama seperti di ontologi.
         swipl -g demo_cq6 -t halt cq6.pl

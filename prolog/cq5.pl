@@ -1,5 +1,5 @@
 :- encoding(utf8).
-/*  cq5.pl -- CQ5 Exception (PJ: Farrel (OWL), Justin (Prolog))
+/*  cq5.pl -- CQ5 Exception (PJ: Farrel)
     Motif apa yang boleh dipakai di pernikahan oleh rakyat, dan apa bedanya bagi keluarga raja?
     Rule boleh_di_pernikahan/2 dan pengecualian_pernikahan/2 ada di batik_kb.pl (bagian 6b).
         swipl -g demo_cq5 -t halt cq5.pl
