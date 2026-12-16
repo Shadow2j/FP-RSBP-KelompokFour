@@ -15,6 +15,7 @@ Cakupan: CQ1–CQ9. CQ5–CQ6 (`cq5.pl`, `cq6.pl`, fakta `dilarang_pada/2` dan `
 | `batik_cq7_pelanggaran.pl` | Data pemakaian untuk CQ7 (dimuat otomatis oleh `cq7.pl`) |
 | `batik_cq9_una.pl` | Klaim daerah ganda untuk CQ9 (dimuat manual, karena mengubah jawaban CQ lain) |
 | `semua_cq.pl` | Memuat semua `cqN.pl` + `tampilkan_semua_cq` |
+| `hierarki.pl` | Hierarki class sebagai pohon teks (`?- hierarki.`, `?- hierarki(acara).`), padanan tab Classes di Protégé |
 | `CQ1_4_penjelasan.md` | Bahan laporan CQ1–CQ4: rule, query, hasil, analisis hipotesis |
 
 ## Melihat keseluruhan knowledge

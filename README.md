@@ -12,7 +12,33 @@ Diagram dibuat otomatis dari KB oleh [`prolog/graf_kb.pl`](prolog/graf_kb.pl) (p
 
 ### Hierarki class
 
-Ada dua hierarki: `motif` dan `acara`. Motif punya sumbu kedua, lingkungan asal (`motif_keraton`, `motif_pesisiran`, subclass langsung `motif`), yang di Diagram 1 ditampilkan lewat warna.
+```
+motif
+├── motif_geometris
+│   ├── parang
+│   ├── kawung
+│   └── ceplok
+├── motif_nongeometris
+│   ├── semen
+│   └── mega_mendung
+├── motif_keraton          (sumbu kedua: lingkungan asal)
+└── motif_pesisiran
+
+acara
+├── upacara_adat
+│   ├── upacara_sakral
+│   └── pernikahan
+│       ├── pernikahan_rakyat
+│       └── pernikahan_keraton
+└── acara_harian
+
+# class tanpa subclass; isinya individual (lihat tabel di bawah)
+daerah                     # 9 individual: yogyakarta, surakarta, ...
+teknik                     # 3 individual: tulis, cap, kombinasi
+status_sosial              # 3 individual: raja, bangsawan, rakyat
+orang                      # 6 individual, hanya di data CQ7
+pemakaian                  # 7 individual, hanya di data CQ7
+```
 
 **Diagram 1. Hierarki class motif dan 37 individual motif**
 
@@ -162,6 +188,7 @@ Rule rekursif membawa daftar simpul dikunjungi, jadi tetap berhenti walau data m
     ├── batik_cq7_pelanggaran.pl data pemakaian (CQ7)
     ├── batik_cq9_una.pl         klaim daerah ganda (CQ9)
     ├── semua_cq.pl
+    ├── hierarki.pl              hierarki class sebagai pohon teks
     ├── uji_kb.pl
     ├── graf_kb.pl               ekspor KB ke diagram Graphviz
     └── uji_monotonisitas.pl
@@ -191,8 +218,8 @@ Panduan lengkap ada di [prolog/README.md](prolog/README.md).
 | CQ2 | Fakta + inheritance | Raymond | selesai | query ada |
 | CQ3 | CWA vs OWA | Justin | selesai | query ada |
 | CQ4 | Rule vs defined class | Justin | selesai | query ada |
-| CQ5 | Exception | Farrel (OWL), Justin (Prolog) | selesai | query ada |
-| CQ6 | Symmetry | Farrel (OWL), Justin (Prolog) | selesai | query ada |
+| CQ5 | Exception | Farrel | selesai | query ada |
+| CQ6 | Symmetry | Farrel | selesai | query ada |
 | CQ7 | Deteksi pelanggaran | Indra | selesai | query + data `.ttl` |
 | CQ8 | Informasi tidak lengkap | Indra | selesai | query ada |
 | CQ9 | Unique Name Assumption | Indra | selesai | query + data `.ttl` |
